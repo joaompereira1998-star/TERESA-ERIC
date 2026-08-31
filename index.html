@@ -29,192 +29,161 @@
     }
 
     /* ==========================
-       BACKGROUND
+       FOTO DE FUNDO
     ========================== */
 
     .page {
       width: 100%;
       height: 100vh;
 
-      background-image:
-        linear-gradient(
-          rgba(250, 247, 239, 0.48),
-          rgba(250, 247, 239, 0.62)
-        ),
-        url("casamento.jpg");
+      background-image: url("casamento.jpg");
 
       background-size: cover;
+
+      /* 
+         Aqui controlamos a posição da fotografia.
+         50% = centro horizontal
+         42% = ligeiramente acima do centro
+      */
+
       background-position: center 42%;
 
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
       position: relative;
+
+      display: flex;
+
+      align-items: flex-end;
+
+      justify-content: center;
     }
 
-    /* Subtle blur / light layer */
+
+    /* ==========================
+       LEVE VÉU SOBRE A FOTO
+    ========================== */
 
     .page::before {
+
       content: "";
+
       position: absolute;
+
       inset: 0;
 
       background:
-        radial-gradient(
-          circle at center,
-          rgba(255,255,255,0.05),
-          rgba(255,255,255,0.20)
+        linear-gradient(
+          to bottom,
+          rgba(255,255,255,0.02) 0%,
+          rgba(255,255,255,0.02) 60%,
+          rgba(245,241,233,0.25) 100%
         );
 
       pointer-events: none;
     }
 
+
     /* ==========================
-       FRAME
+       MOLDURA
     ========================== */
 
     .frame {
+
       position: absolute;
-      inset: 22px;
+
+      inset: 20px;
 
       border: 1px solid rgba(104, 86, 58, 0.45);
 
       pointer-events: none;
+
+      z-index: 5;
     }
 
     .frame::after {
+
       content: "";
 
       position: absolute;
+
       inset: 7px;
 
       border: 1px solid rgba(104, 86, 58, 0.18);
     }
 
+
     /* ==========================
-       MAIN CARD
+       PAINEL INFERIOR
     ========================== */
 
     .content {
 
       position: relative;
-      z-index: 2;
 
-      width: min(720px, 88%);
+      z-index: 3;
 
-      text-align: center;
+      width: min(1100px, calc(100% - 80px));
 
-      padding: 55px 55px 48px;
+      margin-bottom: 45px;
 
-      background: rgba(250, 247, 239, 0.88);
+      padding: 25px 40px 22px;
 
-      border: 1px solid rgba(130, 108, 74, 0.35);
+      background: rgba(250, 247, 239, 0.94);
+
+      border: 1px solid rgba(130, 108, 74, 0.45);
 
       box-shadow:
-        0 20px 70px rgba(40, 30, 20, 0.18);
+        0 15px 50px rgba(40, 30, 20, 0.20);
 
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(6px);
+
+      display: grid;
+
+      grid-template-columns: 0.8fr 1.4fr 1fr;
+
+      align-items: center;
+
+      gap: 35px;
 
       animation: appear 1.2s ease;
     }
 
+
     @keyframes appear {
 
       from {
+
         opacity: 0;
-        transform: translateY(15px);
+
+        transform: translateY(25px);
+
       }
 
       to {
+
         opacity: 1;
+
         transform: translateY(0);
+
       }
 
     }
 
+
     /* ==========================
-       TOP
+       ESQUERDA
     ========================== */
+
+    .left {
+
+      text-align: left;
+
+      padding-right: 20px;
+
+      border-right: 1px solid rgba(126, 104, 71, 0.25);
+    }
+
 
     .eyebrow {
-
-      font-size: 10px;
-
-      letter-spacing: 5px;
-
-      text-transform: uppercase;
-
-      color: #82735b;
-
-      margin-bottom: 20px;
-    }
-
-    .symbol {
-
-      font-family: 'Cormorant Garamond', serif;
-
-      font-size: 25px;
-
-      color: #9c8661;
-
-      margin-bottom: 14px;
-    }
-
-    /* ==========================
-       NAMES
-    ========================== */
-
-    h1 {
-
-      margin: 0;
-
-      font-family: 'Cormorant Garamond', serif;
-
-      font-size: clamp(65px, 9vw, 105px);
-
-      font-weight: 400;
-
-      line-height: 0.78;
-
-      letter-spacing: -2px;
-
-      color: #2d2923;
-    }
-
-    .ampersand {
-
-      display: block;
-
-      font-size: 48px;
-
-      line-height: 1;
-
-      margin: 15px 0;
-
-      color: #a28c67;
-    }
-
-    /* ==========================
-       DATE
-    ========================== */
-
-    .date {
-
-      margin-top: 34px;
-
-      font-family: 'Cormorant Garamond', serif;
-
-      font-size: 27px;
-
-      letter-spacing: 7px;
-
-      color: #655945;
-    }
-
-    .subtitle {
-
-      margin-top: 8px;
 
       font-size: 9px;
 
@@ -222,56 +191,99 @@
 
       text-transform: uppercase;
 
-      color: #8b7b62;
+      color: #82735b;
+
+      margin-bottom: 8px;
     }
+
+
+    .symbol {
+
+      font-family: 'Cormorant Garamond', serif;
+
+      font-size: 20px;
+
+      color: #a28c67;
+
+      margin-bottom: 2px;
+    }
+
+
+    .left-title {
+
+      font-family: 'Cormorant Garamond', serif;
+
+      font-size: 23px;
+
+      color: #6f624e;
+
+      font-style: italic;
+    }
+
 
     /* ==========================
-       DIVIDER
+       NOMES
     ========================== */
 
-    .divider {
+    .names {
 
-      width: 70px;
-
-      height: 1px;
-
-      background: #ae9874;
-
-      margin: 34px auto 30px;
-
-      position: relative;
+      text-align: center;
     }
 
-    .divider::before,
-    .divider::after {
 
-      content: "";
+    h1 {
 
-      position: absolute;
+      margin: 0;
 
-      width: 5px;
-      height: 5px;
+      font-family: 'Cormorant Garamond', serif;
 
-      border: 1px solid #ae9874;
+      font-size: clamp(45px, 5vw, 70px);
 
-      transform: rotate(45deg);
+      font-weight: 400;
 
-      top: -2px;
+      line-height: 0.8;
 
-      background: #faf7ef;
+      letter-spacing: -1px;
+
+      color: #2d2923;
     }
 
-    .divider::before {
-      left: -5px;
+
+    .ampersand {
+
+      font-size: 30px;
+
+      color: #a28c67;
+
+      margin: 7px 0;
+
+      line-height: 1;
     }
 
-    .divider::after {
-      right: -5px;
+
+    .date {
+
+      margin-top: 17px;
+
+      font-family: 'Cormorant Garamond', serif;
+
+      font-size: 21px;
+
+      letter-spacing: 5px;
+
+      color: #655945;
     }
+
 
     /* ==========================
-       COUNTDOWN
+       DIREITA — COUNTDOWN
     ========================== */
+
+    .countdown-area {
+
+      text-align: center;
+    }
+
 
     .countdown {
 
@@ -280,29 +292,30 @@
       justify-content: center;
 
       align-items: center;
-
-      gap: 0;
-
     }
+
 
     .unit {
 
-      min-width: 105px;
+      min-width: 75px;
 
-      padding: 5px 18px;
+      padding: 0 10px;
 
       border-left: 1px solid rgba(126, 104, 71, 0.22);
     }
 
+
     .unit:first-child {
+
       border-left: none;
     }
+
 
     .number {
 
       font-family: 'Cormorant Garamond', serif;
 
-      font-size: 48px;
+      font-size: 38px;
 
       line-height: 1;
 
@@ -311,81 +324,108 @@
       color: #302c26;
     }
 
+
     .label {
 
-      margin-top: 7px;
+      margin-top: 5px;
 
-      font-size: 8px;
+      font-size: 7px;
 
-      letter-spacing: 3px;
+      letter-spacing: 2px;
 
       text-transform: uppercase;
 
       color: #8b7b62;
     }
 
-    /* ==========================
-       BOTTOM
-    ========================== */
 
     .message {
 
-      margin-top: 32px;
+      margin-top: 12px;
 
       font-family: 'Cormorant Garamond', serif;
 
-      font-size: 19px;
+      font-size: 15px;
 
       font-style: italic;
 
       color: #756752;
     }
 
+
     /* ==========================
        MOBILE
     ========================== */
 
-    @media (max-width: 650px) {
+    @media (max-width: 800px) {
+
+      body {
+
+        overflow: auto;
+      }
+
 
       .page {
 
-        background-position: 60% center;
+        min-height: 100vh;
+
+        height: auto;
+
+        padding-bottom: 25px;
+
+        background-position: center top;
+
+        align-items: flex-end;
       }
 
+
       .frame {
+
         inset: 10px;
       }
 
+
       .content {
 
-        width: 88%;
+        width: calc(100% - 40px);
 
-        padding: 40px 18px 35px;
+        margin-bottom: 30px;
+
+        padding: 25px 20px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 18px;
       }
+
+
+      .left {
+
+        border-right: none;
+
+        border-bottom: 1px solid rgba(126, 104, 71, 0.22);
+
+        padding-right: 0;
+
+        padding-bottom: 15px;
+
+        text-align: center;
+      }
+
 
       h1 {
 
-        font-size: 68px;
+        font-size: 55px;
       }
 
-      .ampersand {
-
-        font-size: 38px;
-
-        margin: 12px 0;
-      }
-
-      .date {
-
-        font-size: 21px;
-
-        letter-spacing: 4px;
-      }
 
       .countdown {
 
         width: 100%;
       }
+
 
       .unit {
 
@@ -393,24 +433,21 @@
 
         flex: 1;
 
-        padding: 5px 5px;
+        padding: 0 4px;
       }
+
 
       .number {
 
-        font-size: 34px;
+        font-size: 31px;
       }
+
 
       .label {
 
         font-size: 6px;
 
-        letter-spacing: 1.5px;
-      }
-
-      .message {
-
-        font-size: 17px;
+        letter-spacing: 1px;
       }
 
     }
@@ -425,59 +462,87 @@
 
     <div class="frame"></div>
 
+
     <main class="content">
 
-      <div class="eyebrow">
-        Save the date
-      </div>
 
-      <div class="symbol">
-        ♡
-      </div>
+      <!-- ESQUERDA -->
 
-      <h1>
-        Teresa
-        <span class="ampersand">&amp;</span>
-        Eric
-      </h1>
+      <div class="left">
 
-      <div class="date">
-        19 · 09 · 2026
-      </div>
-
-      <div class="subtitle">
-        The beginning of forever
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="countdown">
-
-        <div class="unit">
-          <div class="number" id="days">00</div>
-          <div class="label">Dias</div>
+        <div class="eyebrow">
+          Save the date
         </div>
 
-        <div class="unit">
-          <div class="number" id="hours">00</div>
-          <div class="label">Horas</div>
+        <div class="symbol">
+          ♡
         </div>
 
-        <div class="unit">
-          <div class="number" id="minutes">00</div>
-          <div class="label">Minutos</div>
-        </div>
-
-        <div class="unit">
-          <div class="number" id="seconds">00</div>
-          <div class="label">Segundos</div>
+        <div class="left-title">
+          The beginning<br>
+          of forever
         </div>
 
       </div>
 
-      <div class="message">
-        Two lives. One love. One beautiful day.
+
+      <!-- CENTRO -->
+
+      <div class="names">
+
+        <h1>
+          Teresa
+        </h1>
+
+        <div class="ampersand">
+          &amp;
+        </div>
+
+        <h1>
+          Eric
+        </h1>
+
+        <div class="date">
+          19 · 09 · 2026
+        </div>
+
       </div>
+
+
+      <!-- DIREITA -->
+
+      <div class="countdown-area">
+
+        <div class="countdown">
+
+          <div class="unit">
+            <div class="number" id="days">00</div>
+            <div class="label">Dias</div>
+          </div>
+
+          <div class="unit">
+            <div class="number" id="hours">00</div>
+            <div class="label">Horas</div>
+          </div>
+
+          <div class="unit">
+            <div class="number" id="minutes">00</div>
+            <div class="label">Minutos</div>
+          </div>
+
+          <div class="unit">
+            <div class="number" id="seconds">00</div>
+            <div class="label">Segundos</div>
+          </div>
+
+        </div>
+
+        <div class="message">
+          Two lives. One love. One beautiful day.
+        </div>
+
+      </div>
+
 
     </main>
 
@@ -487,8 +552,10 @@
   <script>
 
     /*
-      CASAMENTO
+      DATA DO CASAMENTO
+
       19 DE SETEMBRO DE 2026
+      ÀS 00:00
     */
 
     const weddingDate =
@@ -505,8 +572,11 @@
       if (distance <= 0) {
 
         document.getElementById("days").textContent = "00";
+
         document.getElementById("hours").textContent = "00";
+
         document.getElementById("minutes").textContent = "00";
+
         document.getElementById("seconds").textContent = "00";
 
         document.querySelector(".message").textContent =
@@ -517,17 +587,22 @@
 
 
       const days =
-        Math.floor(distance / (1000 * 60 * 60 * 24));
+        Math.floor(
+          distance / (1000 * 60 * 60 * 24)
+        );
+
 
       const hours =
         Math.floor(
           (distance / (1000 * 60 * 60)) % 24
         );
 
+
       const minutes =
         Math.floor(
           (distance / (1000 * 60)) % 60
         );
+
 
       const seconds =
         Math.floor(
@@ -538,14 +613,18 @@
       document.getElementById("days").textContent =
         String(days).padStart(2, "0");
 
+
       document.getElementById("hours").textContent =
         String(hours).padStart(2, "0");
+
 
       document.getElementById("minutes").textContent =
         String(minutes).padStart(2, "0");
 
+
       document.getElementById("seconds").textContent =
         String(seconds).padStart(2, "0");
+
     }
 
 
