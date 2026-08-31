@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Teresa & Eric | 19.09.2026</title>
+
+  <style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: #292621;
+      overflow: hidden;
+    }
+
+    /* ==========================
+       BACKGROUND
+    ========================== */
+
+    .page {
+      width: 100%;
+      height: 100vh;
+
+      background-image:
+        linear-gradient(
+          rgba(250, 247, 239, 0.48),
+          rgba(250, 247, 239, 0.62)
+        ),
+        url("casamento.jpg");
+
+      background-size: cover;
+      background-position: center 42%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      position: relative;
+    }
+
+    /* Subtle blur / light layer */
+
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      background:
+        radial-gradient(
+          circle at center,
+          rgba(255,255,255,0.05),
+          rgba(255,255,255,0.20)
+        );
+
+      pointer-events: none;
+    }
+
+    /* ==========================
+       FRAME
+    ========================== */
+
+    .frame {
+      position: absolute;
+      inset: 22px;
+
+      border: 1px solid rgba(104, 86, 58, 0.45);
+
+      pointer-events: none;
+    }
+
+    .frame::after {
+      content: "";
+
+      position: absolute;
+      inset: 7px;
+
+      border: 1px solid rgba(104, 86, 58, 0.18);
+    }
+
+    /* ==========================
+       MAIN CARD
+    ========================== */
+
+    .content {
+
+      position: relative;
+      z-index: 2;
+
+      width: min(720px, 88%);
+
+      text-align: center;
+
+      padding: 55px 55px 48px;
+
+      background: rgba(250, 247, 239, 0.88);
+
+      border: 1px solid rgba(130, 108, 74, 0.35);
+
+      box-shadow:
+        0 20px 70px rgba(40, 30, 20, 0.18);
+
+      backdrop-filter: blur(4px);
+
+      animation: appear 1.2s ease;
+    }
+
+    @keyframes appear {
+
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+    }
+
+    /* ==========================
+       TOP
+    ========================== */
+
+    .eyebrow {
+
+      font-size: 10px;
+
+      letter-spacing: 5px;
+
+      text-transform: uppercase;
+
+      color: #82735b;
+
+      margin-bottom: 20px;
+    }
+
+    .symbol {
+
+      font-family: 'Cormorant Garamond', serif;
+
+      font-size: 25px;
+
+      color: #9c8661;
+
+      margin-bottom: 14px;
+    }
+
+    /* ==========================
+       NAMES
+    ========================== */
+
+    h1 {
+
+      margin: 0;
+
+      font-family: 'Cormorant Garamond', serif;
+
+      font-size: clamp(65px, 9vw, 105px);
+
+      font-weight: 400;
+
+      line-height: 0.78;
+
+      letter-spacing: -2px;
+
+      color: #2d2923;
+    }
+
+    .ampersand {
+
+      display: block;
+
+      font-size: 48px;
+
+      line-height: 1;
+
+      margin: 15px 0;
+
+      color: #a28c67;
+    }
+
+    /* ==========================
+       DATE
+    ========================== */
+
+    .date {
+
+      margin-top: 34px;
+
+      font-family: 'Cormorant Garamond', serif;
+
+      font-size: 27px;
+
+      letter-spacing: 7px;
+
+      color: #655945;
+    }
+
+    .subtitle {
+
+      margin-top: 8px;
+
+      font-size: 9px;
+
+      letter-spacing: 4px;
+
+      text-transform: uppercase;
+
+      color: #8b7b62;
+    }
+
+    /* ==========================
+       DIVIDER
+    ========================== */
+
+    .divider {
+
+      width: 70px;
+
+      height: 1px;
+
+      background: #ae9874;
+
+      margin: 34px auto 30px;
+
+      position: relative;
+    }
+
+    .divider::before,
+    .divider::after {
+
+      content: "";
+
+      position: absolute;
+
+      width: 5px;
+      height: 5px;
+
+      border: 1px solid #ae9874;
+
+      transform: rotate(45deg);
+
+      top: -2px;
+
+      background: #faf7ef;
+    }
+
+    .divider::before {
+      left: -5px;
+    }
+
+    .divider::after {
+      right: -5px;
+    }
+
+    /* ==========================
+       COUNTDOWN
+    ========================== */
+
+    .countdown {
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      gap: 0;
+
+    }
+
+    .unit {
+
+      min-width: 105px;
+
+      padding: 5px 18px;
+
+      border-left: 1px solid rgba(126, 104, 71, 0.22);
+    }
+
+    .unit:first-child {
+      border-left: none;
+    }
+
+    .number {
+
+      font-family: 'Cormorant Garamond', serif;
+
+      font-size: 48px;
+
+      line-height: 1;
+
+      font-weight: 500;
+
+      color: #302c26;
+    }
+
+    .label {
+
+      margin-top: 7px;
+
+      font-size: 8px;
+
+      letter-spacing: 3px;
+
+      text-transform: uppercase;
+
+      color: #8b7b62;
+    }
+
+    /* ==========================
+       BOTTOM
+    ========================== */
+
+    .message {
+
+      margin-top: 32px;
+
+      font-family: 'Cormorant Garamond', serif;
+
+      font-size: 19px;
+
+      font-style: italic;
+
+      color: #756752;
+    }
+
+    /* ==========================
+       MOBILE
+    ========================== */
+
+    @media (max-width: 650px) {
+
+      .page {
+
+        background-position: 60% center;
+      }
+
+      .frame {
+        inset: 10px;
+      }
+
+      .content {
+
+        width: 88%;
+
+        padding: 40px 18px 35px;
+      }
+
+      h1 {
+
+        font-size: 68px;
+      }
+
+      .ampersand {
+
+        font-size: 38px;
+
+        margin: 12px 0;
+      }
+
+      .date {
+
+        font-size: 21px;
+
+        letter-spacing: 4px;
+      }
+
+      .countdown {
+
+        width: 100%;
+      }
+
+      .unit {
+
+        min-width: 0;
+
+        flex: 1;
+
+        padding: 5px 5px;
+      }
+
+      .number {
+
+        font-size: 34px;
+      }
+
+      .label {
+
+        font-size: 6px;
+
+        letter-spacing: 1.5px;
+      }
+
+      .message {
+
+        font-size: 17px;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+  <div class="page">
+
+    <div class="frame"></div>
+
+    <main class="content">
+
+      <div class="eyebrow">
+        Save the date
+      </div>
+
+      <div class="symbol">
+        ♡
+      </div>
+
+      <h1>
+        Teresa
+        <span class="ampersand">&amp;</span>
+        Eric
+      </h1>
+
+      <div class="date">
+        19 · 09 · 2026
+      </div>
+
+      <div class="subtitle">
+        The beginning of forever
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="countdown">
+
+        <div class="unit">
+          <div class="number" id="days">00</div>
+          <div class="label">Dias</div>
+        </div>
+
+        <div class="unit">
+          <div class="number" id="hours">00</div>
+          <div class="label">Horas</div>
+        </div>
+
+        <div class="unit">
+          <div class="number" id="minutes">00</div>
+          <div class="label">Minutos</div>
+        </div>
+
+        <div class="unit">
+          <div class="number" id="seconds">00</div>
+          <div class="label">Segundos</div>
+        </div>
+
+      </div>
+
+      <div class="message">
+        Two lives. One love. One beautiful day.
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <script>
+
+    /*
+      CASAMENTO
+      19 DE SETEMBRO DE 2026
+    */
+
+    const weddingDate =
+      new Date("September 19, 2026 00:00:00").getTime();
+
+
+    function updateCountdown() {
+
+      const now = new Date().getTime();
+
+      const distance = weddingDate - now;
+
+
+      if (distance <= 0) {
+
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+
+        document.querySelector(".message").textContent =
+          "Today, two lives become one.";
+
+        return;
+      }
+
+
+      const days =
+        Math.floor(distance / (1000 * 60 * 60 * 24));
+
+      const hours =
+        Math.floor(
+          (distance / (1000 * 60 * 60)) % 24
+        );
+
+      const minutes =
+        Math.floor(
+          (distance / (1000 * 60)) % 60
+        );
+
+      const seconds =
+        Math.floor(
+          (distance / 1000) % 60
+        );
+
+
+      document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+      document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+      document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+      document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+    }
+
+
+    updateCountdown();
+
+    setInterval(updateCountdown, 1000);
+
+  </script>
+
+</body>
+</html>
